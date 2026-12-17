@@ -1,10 +1,10 @@
 import express from "express";
-import requestId from "./middleware/requestId";
-const logger = require("./middleware/logger");
+import requestId from "./middleware/requestId.js";
+import logger from "./middleware/logger.js";
 
+const app = express();
 app.use(requestId);
 app.use(logger);
-const app = express();
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok", uptime: Math.round(process.uptime()) });
