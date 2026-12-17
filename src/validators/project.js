@@ -11,3 +11,15 @@ router.param("projectId", (req, res, next, id) => {
   }
   next();
 });
+
+export function checkProject(body, { partial = false } = {}) {
+  const problems = [];
+  
+  if (!body.name) {
+    problems.push({ field: "name", message: "Name is required" });
+  }
+  if (!body.createdAt) {
+    problems.push({ field: "createdAt", message: "Creation date is required" });
+  }
+  return problems;
+}
