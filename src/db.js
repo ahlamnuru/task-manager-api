@@ -4,3 +4,4 @@ export const db = {
   projects: [],
   tasks: [],
 }
+projects: [{ id: 1, name: "Website", createdAt: "2026-12-17T09:00:00.000Z" }]

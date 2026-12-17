@@ -2,12 +2,14 @@ import express from "express";
 import requestId from "./middleware/requestId.js";
 import logger from "./middleware/logger.js";
 import errorHandler  from "./middleware/errorHandler.js";
+import projectsRouter from "./validators/project.js";
 
 const app = express();
 app.use(requestId);
 app.use(logger);
 app.use(errorHandler);
 app.use(express.json());
+app.use("/projects", projectsRouter);
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok", uptime: Math.round(process.uptime()) });
