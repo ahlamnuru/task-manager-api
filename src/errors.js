@@ -5,4 +5,4 @@ export class HttpError extends Error {
     this.details = details;
   }
 } 
-throw new HttpError(404, "Task not found");
+export const NotFoundError = () => new HttpError(404, "Task not found");
