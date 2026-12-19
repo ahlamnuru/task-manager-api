@@ -1,27 +1,37 @@
-import {Router} from "express";
+import { Router } from "express";
+import { db, save } from "../db.js";
+import validate from "../middleware/validate.js";
+import { checkTask } from "../validators/task.js";
+import { cleanTags, listTasks, withOverdue } from "../lib/tasks.js";
 
+// mergeParams lets this router see :projectId from the parent
 const router = Router({ mergeParams: true });
-const now = new Date().toISOString();
-const tasks = [
-  { id: 1, projectId: 1, title: "Design homepage", completed: false, createdAt: now },
-  { id: 2, projectId: 1, title: "Implement authentication", completed: false, createdAt: now },
-];
 
 router.get("/", (req, res) => {
-  const projectTasks = tasks.filter((task) => task.projectId === req.project.id);
-  res.json(projectTasks);
+  const tasks = db.tasks.filter((t) => t.projectId === req.project.id);
+  res.json(listTasks(tasks, req.query));
 });
 
-router.post("/", (req, res) => {
-  const newTask = {
-    id: tasks.length + 1,
+router.post("/", validate(checkTask), async (req, res) => {
+  const { title, priority, dueDate, tags } = req.body;
+  const now = new Date().toISOString();
+
+  const task = {
+    id: db.nextTaskId++,
     projectId: req.project.id,
-    title: req.body.title,
-    completed: false,
-    createdAt: new Date().toISOString(),
+    title: title.trim(),
+    status: "open",
+    priority: priority ?? "medium",
+    dueDate: dueDate ?? null,
+    tags: cleanTags(tags ?? []),
+    createdAt: now,
+    updatedAt: now,
+    completedAt: null,
   };
-  tasks.push(newTask);
-  res.status(201).json(newTask);
+  db.tasks.push(task);
+  await save();
+
+  res.location(`/tasks/${task.id}`).status(201).json(withOverdue(task));
 });
 
-export default router;  
+export default router;
