@@ -1,25 +1,19 @@
-import { Router } from "express";
-import { db } from "../db.js";
-import { HttpError } from "../errors.js";
-
-const router = Router();
-
-router.param("projectId", (req, res, next, id) => {
-  req.project = db.projects.find((p) => p.id === Number(id));
-  if (!req.project) {
-    throw new HttpError(404, "Project not found");
-  }
-  next();
-});
-
 export function checkProject(body, { partial = false } = {}) {
   const problems = [];
-  
-  if (!body.name) {
-    problems.push({ field: "name", message: "Name is required" });
+
+  if (partial && Object.keys(body).length === 0) {
+    problems.push({ field: "body", message: "send at least one field to change" });
   }
-  if (!body.createdAt) {
-    problems.push({ field: "createdAt", message: "Creation date is required" });
+
+  const { name } = body;
+
+  // required on create. On PATCH it is only checked if it was sent
+  if (name !== undefined || !partial) {
+    const length = typeof name === "string" ? name.trim().length : 0;
+    if (length < 2 || length > 50) {
+      problems.push({ field: "name", message: "name must be 2 to 50 characters" });
+    }
   }
+
   return problems;
 }
