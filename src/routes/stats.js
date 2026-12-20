@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db } from "../db.js";
-import { withOverdue } from "../lib/tasks.js";
+import { withOverdue } from "./tasks.js";
 
 const router = Router();
 
@@ -15,7 +15,9 @@ router.get("/", (req, res) => {
   }
 
   const completionRate =
-    tasks.length === 0 ? 0 : Math.round((byStatus.done / tasks.length) * 100) / 100;
+    tasks.length === 0
+      ? 0
+      : Math.round((byStatus.done / tasks.length) * 100) / 100;
 
   res.json({
     projects: db.projects.length,
