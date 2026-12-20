@@ -2,9 +2,8 @@ import { Router } from "express";
 import { db, save } from "../db.js";
 import validate from "../middleware/validate.js";
 import { checkTask } from "../validators/task.js";
-import { cleanTags, listTasks, withOverdue } from "../lib/tasks.js";
+import { cleanTags, listTasks, withOverdue } from "./tasks.js";
 
-// mergeParams lets this router see :projectId from the parent
 const router = Router({ mergeParams: true });
 
 router.get("/", (req, res) => {
