@@ -7,7 +7,6 @@ export function checkProject(body, { partial = false } = {}) {
 
   const { name } = body;
 
-  // required on create. On PATCH it is only checked if it was sent
   if (name !== undefined || !partial) {
     const length = typeof name === "string" ? name.trim().length : 0;
     if (length < 2 || length > 50) {
