@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db } from "../db.js";
-import { withOverdue } from "./tasks.js";
+import { withOverdue } from "../lib/tasks.js";
 
 const router = Router();
 
